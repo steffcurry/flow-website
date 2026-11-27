@@ -94,9 +94,9 @@ const T = {
     pricingDesc: "For every €1 invested, you recover €5 in time & revenue",
     ctaTitle: "Ready to automate?",
     ctaDesc:
-      "To continue, please book a call directly through our calendar.",
-    bookCall: "Book a Call →",
-    afterBooking: "After booking, you can send any additional details, documents, or questions to:",
+      "The fastest way to start: send us a message on Instagram — we reply within 24 hours.",
+    bookCall: "Message us on Instagram",
+    afterBooking: "Prefer email? Send any details, documents, or questions to:",
     successTitle: "Your report is on its way!",
     successDesc:
       "You'll receive your full ROI report in a few minutes, along with our automation proposal. We'll call you shortly.",
@@ -178,9 +178,9 @@ const T = {
     pricingLabel: "Setup Cost (20% του ROI)",
     pricingDesc: "Για κάθε €1 που επενδύεις, κερδίζεις €5 σε ανακτημένο χρόνο & εισόδημα",
     ctaTitle: "Έτοιμος να αυτοματοποιήσεις;",
-    ctaDesc: "Για να συνεχίσεις, κλείσε κατευθείαν ένα call μέσα από το ημερολόγιό μας.",
-    bookCall: "Κλείσε Call →",
-    afterBooking: "Μετά την κράτηση, μπορείς να στείλεις επιπλέον στοιχεία, έγγραφα ή ερωτήσεις στο:",
+    ctaDesc: "Ο πιο γρήγορος τρόπος να ξεκινήσουμε: στείλε μας μήνυμα στο Instagram — απαντάμε μέσα σε 24 ώρες.",
+    bookCall: "Στείλτε μήνυμα στο Instagram",
+    afterBooking: "Προτιμάς email; Στείλε στοιχεία, έγγραφα ή ερωτήσεις στο:",
     successTitle: "Το report είναι καθ' οδόν!",
     successDesc:
       "Σε λίγα λεπτά θα λάβεις το πλήρες ROI report και την πρότασή μας. Θα σε καλέσουμε σύντομα.",
@@ -205,8 +205,7 @@ const T = {
 // ── Constants ──────────────────────────────────────────────────────────────────
 
 const WEBHOOK = "https://n8n.srv1363008.hstgr.cloud/webhook/e30d362d-e8d7-4af0-9556-d32988d069f4sdag";
-const CALENDAR_URL =
-  "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1neJ3mZoRmNIZh6hdQ51JefsF3V_C5BUfI22Iyn5IGviu1etX5nMwYlh6op-ZZZhn62huLEZuH";
+const INSTAGRAM_DM_URL = "https://ig.me/m/coreflow.automation";
 const CONTACT_EMAIL = "contact@coreflowautomation.net";
 
 const HOURS_QUICK = [8, 10, 12, 15];
@@ -1471,7 +1470,7 @@ export default function ROICalculator() {
               </div>
             </div>
 
-            {/* CTA — Book a Call */}
+            {/* CTA — Instagram DM */}
             <div
               style={{
                 marginTop: 24,
@@ -1489,7 +1488,7 @@ export default function ROICalculator() {
                 {t.ctaDesc}
               </p>
               <a
-                href={CALENDAR_URL}
+                href={INSTAGRAM_DM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
