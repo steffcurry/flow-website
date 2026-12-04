@@ -4,31 +4,6 @@ import FadeIn from '../components/FadeIn';
 import { useLang } from '../contexts/LanguageContext';
 import { pagesT } from '../i18n/pages';
 
-const FEATURES_EN = [
-  'Answers every inbound call in under 3 seconds',
-  'Operates 24/7 — nights, weekends, public holidays',
-  'Speaks Greek natively — no accent, no errors',
-  'Books, reschedules and cancels appointments',
-  'Answers FAQs from your custom knowledge base',
-  'Qualifies callers and captures key information',
-  'Transfers urgent calls to a human immediately',
-  'Syncs all data to your CRM and calendar in real time',
-  'Handles unlimited simultaneous calls',
-  'Every call logged, transcribed and summarised',
-];
-const FEATURES_GR = [
-  'Απαντά σε κάθε εισερχόμενη κλήση σε λιγότερο από 3 δευτερόλεπτα',
-  'Λειτουργεί 24/7 — νύχτες, Σαββατοκύριακα, αργίες',
-  'Μιλά ελληνικά αυθεντικά — χωρίς προφορά, χωρίς λάθη',
-  'Κλείνει, αναπρογραμματίζει και ακυρώνει ραντεβού',
-  'Απαντά σε συχνές ερωτήσεις από τη βάση γνώσης σας',
-  'Αξιολογεί καλούντες και καταγράφει βασικές πληροφορίες',
-  'Μεταφέρει επείγουσες κλήσεις αμέσως σε άνθρωπο',
-  'Συγχρονίζει δεδομένα στο CRM και ημερολόγιο σε πραγματικό χρόνο',
-  'Χειρίζεται απεριόριστες ταυτόχρονες κλήσεις',
-  'Κάθε κλήση καταγράφεται, μεταγράφεται και συνοψίζεται',
-];
-
 const INDUSTRY_ICONS = [Stethoscope, Building2, Heart, Sparkles, HomeIcon, Wrench, Wind, Scale];
 const INDUSTRY_LINKS = ['/industries/dental','/industries/real-estate','/industries/med-spa','/industries/aesthetic-clinics','/industries/roofing','/industries/plumbing','/industries/hvac','/industries/law-firms'];
 const INDUSTRY_LABELS_EN = ['Dental Clinics','Real Estate','Med Spas','Aesthetic Clinics','Roofing','Plumbing','HVAC','Law Firms'];
@@ -38,7 +13,7 @@ const STAT_ICONS = [Clock, Zap, Users];
 export default function Receptionist() {
   const { lang } = useLang();
   const t = pagesT[lang].receptionist;
-  const features = lang === 'gr' ? FEATURES_GR : FEATURES_EN;
+  const features = t.features;
   const industryLabels = lang === 'gr' ? INDUSTRY_LABELS_GR : INDUSTRY_LABELS_EN;
 
   return (

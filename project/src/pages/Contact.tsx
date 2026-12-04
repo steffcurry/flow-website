@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { MessageCircle, Mail } from 'lucide-react';
 import { useLang } from '../contexts/LanguageContext';
 import { pagesT } from '../i18n/pages';
+import BookingButton from '../components/BookingButton';
 
 export default function Contact() {
   const { lang } = useLang();
@@ -31,6 +32,8 @@ export default function Contact() {
 
           <div className="bg-slate-900/40 border border-cyan-500/20 rounded-2xl p-8 sm:p-12">
             <div className="space-y-8">
+              {/* Shows only once BOOKING_URL is set (src/config/booking.ts) */}
+              <BookingButton />
               <p className="text-lg text-slate-300 leading-relaxed mb-8">
                 {t.cta}<span className="font-semibold text-cyan-400">{t.ctaBold}</span>.
               </p>

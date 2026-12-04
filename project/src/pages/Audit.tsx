@@ -7,36 +7,14 @@ import { pagesT } from '../i18n/pages';
 const NICHES = ['Οδοντιατρείο', 'Med Spa', 'Αισθητική Κλινική', 'Υδραυλικός', 'Κλιματισμός / HVAC', 'Μεσιτικό Γραφείο', 'Δικηγορικό Γραφείο', 'Άλλο'];
 const WEBHOOK = 'https://n8n.srv1363008.hstgr.cloud/webhook/audit-request';
 
-const DELIVERABLES_EN = [
-  { Icon: FileSearch, name: 'Workflow Report', description: 'A visual map of how your current operations actually work — not how they are described. Every manual step, handoff, and decision point documented.', value: 'You see your business from the outside for the first time. Most owners discover 3–5 bottlenecks they did not know existed.' },
-  { Icon: BarChart2, name: 'Bottleneck Analysis', description: 'Every step where time is wasted, errors occur, or work stalls identified and ranked by operational impact. Priority order included.', value: 'Turns a vague sense of "we\'re inefficient" into a specific list of exactly what to fix and in what order.' },
-  { Icon: GitBranch, name: 'Automation Feasibility Matrix', description: 'A clear breakdown of what can be automated, what cannot, and what requires human judgment. No overpromising — just honest architecture.', value: 'You know exactly what is buildable before committing to anything. No surprises after the project starts.' },
-  { Icon: TrendingUp, name: 'ROI Projection', description: 'An estimated calculation of time saved, cost reduced, and revenue recovered if the identified automations are deployed. Based on your actual numbers.', value: 'Gives you a business case — not a sales pitch. You decide if the math works for your situation.' },
-];
-const DELIVERABLES_GR = [
-  { Icon: FileSearch, name: 'Αναφορά Ροής', description: 'Οπτικός χάρτης του πώς λειτουργεί πραγματικά η επιχείρησή σας — όχι πώς περιγράφεται. Κάθε χειροκίνητο βήμα, παράδοση και σημείο απόφασης τεκμηριωμένο.', value: 'Βλέπετε την επιχείρησή σας από έξω για πρώτη φορά. Οι περισσότεροι ιδιοκτήτες ανακαλύπτουν 3–5 σημεία συμφόρησης που δεν γνώριζαν.' },
-  { Icon: BarChart2, name: 'Ανάλυση Σημείων Συμφόρησης', description: 'Κάθε βήμα που χάνεται χρόνος, συμβαίνουν λάθη ή σταματάει η εργασία, εντοπισμένο και κατατεταγμένο κατά λειτουργικό αντίκτυπο.', value: 'Μετατρέπει την αίσθηση "είμαστε αναποτελεσματικοί" σε συγκεκριμένη λίστα τι να διορθώσετε και με ποια σειρά.' },
-  { Icon: GitBranch, name: 'Μήτρα Σκοπιμότητας Αυτοματοποίησης', description: 'Σαφής ανάλυση τι μπορεί να αυτοματοποιηθεί, τι όχι και τι απαιτεί ανθρώπινη κρίση. Χωρίς υπερβολές — μόνο ειλικρινής αρχιτεκτονική.', value: 'Γνωρίζετε ακριβώς τι είναι κατασκευάσιμο πριν δεσμευτείτε. Χωρίς εκπλήξεις μετά την έναρξη.' },
-  { Icon: TrendingUp, name: 'Προβολή ROI', description: 'Εκτιμώμενος υπολογισμός χρόνου που εξοικονομείται, κόστους που μειώνεται και εσόδων που ανακτώνται αν αναπτυχθούν οι εντοπισμένες αυτοματοποιήσεις.', value: 'Σας δίνει επιχειρηματικό επιχείρημα — όχι πρόταση πωλήσεων. Εσείς αποφασίζετε αν τα νούμερα λειτουργούν.' },
-];
-const SESSION_EN = [
-  { step: '1', title: 'Discovery call', body: '45–60 minutes. We ask about your current workflows, tools, team structure, and where things break.' },
-  { step: '2', title: 'Internal analysis', body: 'We map what you described, identify the automation opportunities, and build the four deliverables. Typically 2–3 business days.' },
-  { step: '3', title: 'Delivery session', body: '30 minutes. We walk through every deliverable with you. No jargon. You leave with a clear picture of what\'s possible.' },
-  { step: '4', title: 'Your decision', body: 'You decide whether to proceed. No pressure, no follow-up calls. The deliverables are yours regardless.' },
-];
-const SESSION_GR = [
-  { step: '1', title: 'Discovery call', body: '45–60 λεπτά. Ρωτάμε για τις τρέχουσες ροές εργασίας σας, τα εργαλεία, τη δομή ομάδας και πού σπάνε τα πράγματα.' },
-  { step: '2', title: 'Εσωτερική ανάλυση', body: 'Χαρτογραφούμε αυτό που περιγράψατε, εντοπίζουμε τις ευκαιρίες αυτοματοποίησης και κατασκευάζουμε τα τέσσερα παραδοτέα. Συνήθως 2–3 εργάσιμες ημέρες.' },
-  { step: '3', title: 'Συνεδρία παράδοσης', body: '30 λεπτά. Σας καθοδηγούμε μέσα από κάθε παραδοτέο. Χωρίς ορολογία. Φεύγετε με σαφή εικόνα του τι είναι δυνατό.' },
-  { step: '4', title: 'Η απόφασή σας', body: 'Εσείς αποφασίζετε αν θα προχωρήσετε. Χωρίς πίεση, χωρίς τηλεφωνήματα follow-up. Τα παραδοτέα είναι δικά σας ανεξάρτητα.' },
-];
+// Text for the deliverables and the session steps: pagesT[lang].audit (src/i18n/pages.ts)
+const DELIVERABLE_ICONS = [FileSearch, BarChart2, GitBranch, TrendingUp];
 
 export default function Audit() {
   const { lang } = useLang();
   const t = pagesT[lang].audit;
-  const deliverables = lang === 'gr' ? DELIVERABLES_GR : DELIVERABLES_EN;
-  const sessionSteps = lang === 'gr' ? SESSION_GR : SESSION_EN;
+  const deliverables = t.deliverables.map((d, i) => ({ ...d, Icon: DELIVERABLE_ICONS[i] }));
+  const sessionSteps = t.session;
 
   const formRef = useRef<HTMLDivElement>(null);
   const [fields, setFields] = useState({ name: '', business_name: '', niche: '', phone: '', email: '' });
