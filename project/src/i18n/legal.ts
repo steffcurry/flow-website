@@ -1,5 +1,5 @@
 // Terms of Service and Privacy Policy, EN + GR.
-// DRAFT: Coreflow Automation is not a registered company yet. Everything in [brackets] is a placeholder that
+// DRAFT. Everything in [brackets] is a placeholder that
 // Giannis fills in, and the whole text must be checked (ideally by a lawyer) before anyone relies on it.
 // The privacy text describes what the site's code actually does (forms -> our automation server, the voice
 // demo -> Vapi, Turnstile on /form, language + calculator records in localStorage). Keep it in step with the code.
@@ -12,7 +12,7 @@ type LegalLang = { draft: string; privacy: LegalDoc; terms: LegalDoc };
 export const legalT: Record<'en' | 'gr', LegalLang> = {
   en: {
     draft:
-      'Draft, not in force yet. Coreflow Automation is not a registered company yet. Everything in [brackets] still has to be filled in, and the whole text checked, before anyone relies on it.',
+      'Draft, not in force yet. Everything in [brackets] still has to be filled in, and the whole text checked, before anyone relies on it.',
     privacy: {
       title: 'Privacy Policy',
       metaTitle: 'Privacy Policy | Coreflow Automation',
@@ -308,7 +308,7 @@ export const legalT: Record<'en' | 'gr', LegalLang> = {
 
   gr: {
     draft:
-      'Προσχέδιο, δεν ισχύει ακόμη. Η Coreflow Automation δεν είναι ακόμη εγγεγραμμένη εταιρεία. Ό,τι είναι σε [αγκύλες] πρέπει να συμπληρωθεί και όλο το κείμενο να ελεγχθεί, πριν βασιστεί κανείς σε αυτό.',
+      'Προσχέδιο, δεν ισχύει ακόμη. Ό,τι είναι σε [αγκύλες] πρέπει να συμπληρωθεί και όλο το κείμενο να ελεγχθεί, πριν βασιστεί κανείς σε αυτό.',
     privacy: {
       title: 'Πολιτική Απορρήτου',
       metaTitle: 'Πολιτική Απορρήτου | Coreflow Automation',
